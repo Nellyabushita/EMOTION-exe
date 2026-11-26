@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09050f">
+    <title>EMOTION.exe — Emotion into Digital Art</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="art-canvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="EMOTION.exe home">
+            <span class="brand-mark">E</span>
+            <span>EMOTION<span class="brand-dot">.exe</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link active" href="#experience">Experience</a>
+            <a class="nav-link" href="#about">About</a>
+        </nav>
+    </header>
+
+    <main id="experience">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="status-pill"><span></span> Emotional engine online</div>
+
+            <h1 id="hero-title">
+                <span>FEEL SOMETHING.</span>
+                <span class="gradient-line">SEE EVERYTHING.</span>
+            </h1>
+
+            <p class="subtitle">Turn your emotions into living digital art.</p>
+
+            <form class="generator" id="generator-form">
+                <label class="sr-only" for="emotion-input">Describe how you feel today</label>
+                <textarea id="emotion-input" name="emotion" placeholder="Describe how you feel today..."
+                    maxlength="280"></textarea>
+                <div class="input-footer">
+                    <span id="character-count">00 / 280</span>
+                    <button type="submit" id="generate-button">
+                        <span>Generate Art</span>
+                        <span class="button-arrow" aria-hidden="true">↗</span>
+                    </button>
+                </div>
+                <div class="api-status" id="api-status" role="status" aria-live="polite"></div>
+                <details class="token-settings" id="token-settings">
+                    <summary>API access</summary>
+                    <label for="hf-token">Hugging Face token (optional)</label>
+                    <input id="hf-token" type="password" autocomplete="off"
+                        placeholder="Only kept in this page session">
+                </details>
+            </form>
+        </section>
+
+        <aside class="coordinates" aria-hidden="true">
+            <span>EXP_001</span>
+            <span>40.7128° N</span>
+            <span>74.0060° W</span>
+        </aside>
+
+        <aside class="sound-toggle" aria-label="Visual sound control">
+            <button id="sound-toggle" type="button" aria-pressed="true">
+                <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span id="sound-label">Motion on</span>
+            </button>
+        </aside>
+    </main>
+
+    <section class="artwork-screen" id="artwork-screen" aria-hidden="true">
+        <canvas id="emotion-art-canvas"></canvas>
+        <canvas id="emotion-fallback-canvas" aria-hidden="true"></canvas>
+        <div class="artwork-vignette" aria-hidden="true"></div>
+
+        <header class="artwork-header">
+            <button class="back-button" id="back-button" type="button" aria-label="Return to emotion input">
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <div class="artwork-emotion">
+                <span id="detected-emotion">CALMNESS</span>
+                <i></i>
+                <span id="artwork-id">ART_001</span>
+            </div>
+        </header>
+
+        <div class="mode-switcher" role="group" aria-label="Visual mode">
+            <button class="mode-button active" type="button" data-mode="fluid" aria-pressed="true">Fluid</button>
+            <button class="mode-button" type="button" data-mode="particles" aria-pressed="false">Particles</button>
+        </div>
+
+        <p class="emotion-caption" id="emotion-caption">A quiet field of light</p>
+    </section>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
