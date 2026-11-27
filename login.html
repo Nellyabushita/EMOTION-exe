@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09050f">
+    <title>Login / Sign Up — EMOTION.exe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+    <canvas id="art-canvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="EMOTION.exe home"><span class="brand-mark">E</span><span>EMOTION<span class="brand-dot">.exe</span></span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Experience</a>
+            <a class="nav-link" id="auth-nav-link" href="login.html">Login</a>
+            <button class="nav-link auth-logout" id="logout-button" type="button" hidden>Log out</button>
+        </nav>
+    </header>
+    <main class="auth-main">
+        <section class="auth-card" aria-labelledby="auth-title">
+            <div class="status-pill"><span></span> Identity interface</div>
+            <h1 id="auth-title"><span>ENTER THE</span><span class="gradient-line">EXPERIENCE.</span></h1>
+            <p class="auth-subtitle" id="auth-subtitle">Sign in to continue your journey.</p>
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+                <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Log in</button>
+                <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Sign up</button>
+            </div>
+            <form id="auth-form" novalidate>
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+                    <button id="password-toggle" type="button" aria-pressed="false">Show</button>
+                </div>
+                <p class="auth-error" id="auth-error" role="alert" aria-live="polite"></p>
+                <button class="auth-submit" id="auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="account-state" id="account-state" hidden>
+                <p>You’re signed in as <strong id="account-email"></strong></p>
+                <button class="auth-submit" id="account-logout" type="button">Log out <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="auth-footnote">Your account works across EMOTION.exe experiences.</p>
+        </section>
+    </main>
+    <script type="module" src="auth-page.js"></script>
+    <script type="module" src="auth-nav.js"></script>
+</body>
+</html>

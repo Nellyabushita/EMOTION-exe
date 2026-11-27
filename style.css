@@ -137,6 +137,19 @@ nav {
     transition: color .25s ease;
 }
 
+.auth-logout {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.auth-logout:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
 .nav-link:hover,
 .nav-link.active {
     color: var(--white);
