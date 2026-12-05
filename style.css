@@ -102,20 +102,17 @@ body::before {
     color: var(--white);
     text-decoration: none;
     font-family: "Space Grotesk", sans-serif;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: -.02em;
 }
 
-.brand-mark {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, .23);
-    border-radius: 50%;
-    font-size: 11px;
-    box-shadow: inset 0 0 12px rgba(154, 92, 255, .12);
+.brand-logo {
+    display: block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
 }
 
 .brand-dot {
@@ -129,11 +126,11 @@ nav {
 
 .nav-link {
     position: relative;
-    color: #918696;
+    color: #c0b7c8;
     text-decoration: none;
     text-transform: uppercase;
-    font-size: 10px;
-    letter-spacing: .16em;
+    font-size: 16px;
+    letter-spacing: .06em;
     transition: color .25s ease;
 }
 
@@ -182,10 +179,10 @@ nav {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #aaa1af;
+    color: #c1b7c9;
     text-transform: uppercase;
-    font-size: 8px;
-    letter-spacing: .22em;
+    font-size: 14px;
+    letter-spacing: .12em;
     opacity: 0;
     animation: reveal .8s .15s forwards;
 }
@@ -226,9 +223,9 @@ h1 span {
 
 .subtitle {
     margin: 29px 0 35px;
-    color: #aaa2ae;
+    color: #c9c0d0;
     font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(13px, 1.1vw, 16px);
+    font-size: 20px;
     letter-spacing: .025em;
     opacity: 0;
     animation: reveal .8s .55s forwards;
@@ -265,16 +262,16 @@ textarea {
     color: var(--white);
     background: transparent;
     font-family: "DM Mono", monospace;
-    font-size: 13px;
+    font-size: 18px;
     line-height: 1.7;
 }
 
 textarea::placeholder {
-    color: #756e79;
+    color: #aaa0b2;
 }
 
 .input-footer {
-    height: 53px;
+    height: 68px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -282,9 +279,9 @@ textarea::placeholder {
 }
 
 #character-count {
-    color: #625967;
-    font-size: 8px;
-    letter-spacing: .12em;
+    color: #b6aabd;
+    font-size: 13px;
+    letter-spacing: .04em;
 }
 
 button {
@@ -292,8 +289,8 @@ button {
 }
 
 #generate-button {
-    height: 38px;
-    min-width: 146px;
+    height: 46px;
+    min-width: 178px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -304,8 +301,8 @@ button {
     color: #17101b;
     background: linear-gradient(135deg, #e9dcff, #c8b1ff);
     text-transform: uppercase;
-    font-size: 8px;
-    letter-spacing: .13em;
+    font-size: 16px;
+    letter-spacing: .04em;
     cursor: pointer;
     box-shadow: 0 0 24px rgba(173, 125, 255, .08);
     transition: transform .25s ease, box-shadow .25s ease;
@@ -329,7 +326,7 @@ button {
     place-items: center;
     border-radius: 50%;
     background: rgba(45, 29, 64, .12);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .coordinates,
@@ -344,13 +341,13 @@ button {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    color: #615866;
-    font-size: 7px;
-    letter-spacing: .15em;
+    color: #a99daf;
+    font-size: 12px;
+    letter-spacing: .08em;
 }
 
 .coordinates span:first-child {
-    color: #95879d;
+    color: #c3b4cb;
 }
 
 .sound-toggle {
@@ -362,11 +359,11 @@ button {
     align-items: center;
     gap: 10px;
     border: 0;
-    color: #716776;
+    color: #b8aeca;
     background: transparent;
     text-transform: uppercase;
-    font-size: 7px;
-    letter-spacing: .16em;
+    font-size: 14px;
+    letter-spacing: .06em;
     cursor: pointer;
 }
 
@@ -407,9 +404,9 @@ button {
 .api-status {
     min-height: 17px;
     margin: -2px 27px 5px;
-    color: #b8aeca;
-    font-size: 8px;
-    letter-spacing: .08em;
+    color: #d0c6dc;
+    font-size: 14px;
+    letter-spacing: .02em;
 }
 
 .api-status.error {
@@ -419,8 +416,8 @@ button {
 .token-settings {
     width: calc(100% - 54px);
     margin: 0 27px 12px;
-    color: #756d7b;
-    font-size: 8px;
+    color: #b8aeca;
+    font-size: 14px;
 }
 
 .token-settings summary {
@@ -440,7 +437,7 @@ button {
 
 .token-settings input {
     width: 100%;
-    height: 34px;
+    height: 46px;
     border: 1px solid rgba(221, 199, 255, .14);
     border-radius: 2px;
     outline: 0;
@@ -448,7 +445,11 @@ button {
     color: var(--white);
     background: rgba(5, 3, 10, .5);
     font-family: "DM Mono", monospace;
-    font-size: 10px;
+    font-size: 18px;
+}
+
+.token-settings input::placeholder {
+    color: #aaa0b2;
 }
 
 .sr-only {
@@ -506,20 +507,24 @@ button {
     }
 
     .site-header {
-        height: 78px;
+        height: auto;
+        min-height: 96px;
+        align-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 18px;
     }
 
     nav {
-        gap: 18px;
-    }
-
-    .nav-link {
-        font-size: 8px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px;
     }
 
     .hero {
         min-height: 100svh;
-        padding: 100px 18px 110px;
+        padding: 130px 18px 110px;
     }
 
     h1 {
@@ -554,6 +559,26 @@ button {
 
     .sound-toggle {
         bottom: 21px;
+    }
+}
+
+@media (max-width: 380px) {
+    .input-footer {
+        height: auto;
+        min-height: 68px;
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding: 10px 8px 12px 20px;
+    }
+
+    #generate-button {
+        min-width: 160px;
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    #character-count {
+        font-size: 12px;
     }
 }
 
@@ -666,11 +691,11 @@ body.artwork-active .noise {
     align-items: center;
     gap: 10px;
     border: 0;
-    color: rgba(255, 255, 255, .78);
+    color: rgba(255, 255, 255, .92);
     background: transparent;
     text-transform: uppercase;
-    font-size: 9px;
-    letter-spacing: .18em;
+    font-size: 16px;
+    letter-spacing: .04em;
     cursor: pointer;
 }
 
@@ -693,10 +718,10 @@ body.artwork-active .noise {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: rgba(255, 255, 255, .62);
+    color: rgba(255, 255, 255, .86);
     text-transform: uppercase;
-    font-size: 8px;
-    letter-spacing: .18em;
+    font-size: 14px;
+    letter-spacing: .06em;
 }
 
 .artwork-emotion i {
@@ -723,15 +748,15 @@ body.artwork-active .noise {
 }
 
 .mode-button {
-    height: 36px;
-    min-width: 92px;
+    height: 42px;
+    min-width: 112px;
     border: 0;
     border-radius: 999px;
-    color: rgba(255, 255, 255, .52);
+    color: rgba(255, 255, 255, .78);
     background: transparent;
     text-transform: uppercase;
-    font-size: 8px;
-    letter-spacing: .16em;
+    font-size: 14px;
+    letter-spacing: .05em;
     cursor: pointer;
     transition: color .25s ease, background .25s ease, box-shadow .25s ease;
 }
@@ -749,9 +774,9 @@ body.artwork-active .noise {
     bottom: 43px;
     margin: 0;
     max-width: 260px;
-    color: rgba(255, 255, 255, .42);
+    color: rgba(255, 255, 255, .76);
     font-family: "Space Grotesk", sans-serif;
-    font-size: 11px;
+    font-size: 14px;
     letter-spacing: .04em;
 }
 
@@ -794,6 +819,6 @@ body.artwork-active .noise {
     }
 
     .mode-button {
-        min-width: 82px;
+        min-width: 102px;
     }
 }

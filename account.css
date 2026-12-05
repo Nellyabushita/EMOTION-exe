@@ -1,0 +1,22 @@
+.account-page { min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+.account-main { min-height: 100vh; display: grid; place-items: center; padding: 130px 22px 55px; }
+.account-card { width: min(560px, 100%); padding: clamp(26px, 5vw, 46px); border: 1px solid rgba(221,199,255,.15); border-radius: 3px; background: rgba(12,8,18,.72); backdrop-filter: blur(20px); box-shadow: 0 25px 100px rgba(0,0,0,.35), inset 0 0 45px rgba(139,91,205,.035); }
+.account-card .status-pill { justify-content: center; opacity: 1; animation: none; }
+.account-card h1 { font-size: clamp(42px, 8vw, 66px); text-align: center; opacity: 1; animation: none; }
+.account-card .gradient-line { margin-top: 8px; }
+.account-intro { margin: 18px 0 28px; color: #d0c6d6; font: 20px/1.5 "Space Grotesk", sans-serif; text-align: center; }
+.account-status { min-height: 24px; margin: 0 0 16px; color: #c0b4c8; font-size: 14px; line-height: 1.6; text-align: center; }
+.account-status.error { color: #ff91ba; }
+.account-details { margin: 0 0 22px; border: 1px solid rgba(221,199,255,.12); background: rgba(5,3,10,.35); }
+.account-details > div { display: grid; grid-template-columns: minmax(100px, .7fr) minmax(0, 1.3fr); gap: 16px; padding: 16px 18px; border-bottom: 1px solid rgba(221,199,255,.1); }
+.account-details > div:last-child { border-bottom: 0; }
+.account-details dt { color: #c0b4c8; font-size: 14px; }
+.account-details dd { margin: 0; color: var(--white); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.account-signout, .account-retry { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 2px; padding: 0 15px; color: #17101b; background: linear-gradient(135deg,#e9dcff,#c8b1ff); font: 16px "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.account-signout:hover, .account-retry:hover { box-shadow: 0 8px 30px rgba(173,125,255,.22); }
+.account-retry { justify-content: center; color: #e4d8f2; background: rgba(154,92,255,.15); }
+.account-signout[hidden], .account-retry[hidden] { display: none; }
+@media (max-width: 500px) {
+    .account-main { padding: 125px 18px 40px; }
+    .account-details > div { grid-template-columns: 1fr; gap: 6px; padding: 14px; }
+}

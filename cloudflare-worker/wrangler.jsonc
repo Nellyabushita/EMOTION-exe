@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emotion-dream-image",
+  "main": "index.js",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "USER_LIMITS", "class_name": "UserGenerationLimit" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserGenerationLimit"] }],
+  "vars": {
+    "FIREBASE_PROJECT_ID": "emotion-exe",
+    "ALLOWED_ORIGINS": "https://nellyabushita.github.io,http://localhost:5500,http://127.0.0.1:5500"
+  }
+}

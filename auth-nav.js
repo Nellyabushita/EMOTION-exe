@@ -1,13 +1,10 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { auth, authReady } from "./firebase-auth.js";
 
-const loginLink = document.getElementById("auth-nav-link");
 const logoutButton = document.getElementById("logout-button");
 
-if (loginLink && logoutButton) {
+if (logoutButton) {
     onAuthStateChanged(auth, user => {
-        loginLink.textContent = user ? "Account" : "Login";
-        loginLink.href = user ? "login.html#account" : "login.html";
         logoutButton.hidden = !user;
     });
 
@@ -16,7 +13,7 @@ if (loginLink && logoutButton) {
         try {
             await authReady;
             await signOut(auth);
-            window.location.href = "index.html";
+            window.location.href = "login.html";
         } catch (error) {
             logoutButton.disabled = false;
             window.alert("Unable to log out right now. Please try again.");

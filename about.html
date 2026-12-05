@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09050f">
+    <title>About — EMOTION.exe</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body class="about-page">
+    <canvas id="art-canvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="EMOTION.exe home"><img class="brand-logo" src="logo.svg" alt=""><span>EMOTION<span class="brand-dot">.exe</span></span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Emotion</a>
+            <a class="nav-link" href="dream.html">Dream</a>
+            <a class="nav-link active" href="about.html" aria-current="page">About</a>
+            <a class="nav-link" href="account.html">Account</a>
+            <button class="nav-link auth-logout" id="logout-button" type="button" hidden>Log out</button>
+        </nav>
+    </header>
+    <main class="about-main">
+        <div class="status-pill"><span></span> Project overview</div>
+        <h1 id="about-title"><span>ABOUT</span><span class="gradient-line">EMOTION.exe</span></h1>
+        <p class="about-lead">I made EMOTION.exe to turn feelings and dreams into visual experiences.</p>
+        <div class="about-grid">
+            <section class="about-card">
+                <span class="about-index">01 / EMOTION</span>
+                <h2>Turn feelings into art</h2>
+                <p>Write how you feel and the Emotion page sends your words to a Hugging Face Space for emotion analysis. The result drives animated Fluid or Particles artwork made with Three.js.</p>
+                <a class="about-link" href="index.html">Go to Emotion <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="about-card">
+                <span class="about-index">02 / DREAM</span>
+                <h2>Give a dream an image</h2>
+                <p>Sign in and describe a dream. The Dream page uses FLUX.1-schnell on Cloudflare Workers AI to turn your description into an image. You can view it in fullscreen and download a screenshot.</p>
+                <a class="about-link" href="dream.html">Go to Dream <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="about-card about-tech">
+                <span class="about-index">03 / TECHNOLOGY</span>
+                <h2>What I used</h2>
+                <p>I built the site with HTML, CSS, and JavaScript. For Emotion, I used Hugging Face Spaces and Gradio to analyze feelings and Three.js to animate the artwork. For Dream, I used Cloudflare Workers AI to run FLUX.1-schnell. I used Firebase Authentication for sign-in and Firestore for account data. I designed the logo in Figma.</p>
+            </section>
+        </div>
+    </main>
+    <script type="module" src="ambient-background.js"></script>
+    <script type="module" src="auth-nav.js"></script>
+</body>
+</html>

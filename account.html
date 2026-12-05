@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09050f">
+    <title>Account — EMOTION.exe</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+<body class="account-page">
+    <canvas id="art-canvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="EMOTION.exe home"><img class="brand-logo" src="logo.svg" alt=""><span>EMOTION<span class="brand-dot">.exe</span></span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Emotion</a>
+            <a class="nav-link" href="dream.html">Dream</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link active" href="account.html" aria-current="page">Account</a>
+            <button class="nav-link auth-logout" id="logout-button" type="button" hidden>Log out</button>
+        </nav>
+    </header>
+    <main class="account-main">
+        <section class="account-card" aria-labelledby="account-title">
+            <div class="status-pill"><span></span> Account profile</div>
+            <h1 id="account-title"><span>YOUR</span><span class="gradient-line">ACCOUNT.</span></h1>
+            <p class="account-intro">Your EMOTION.exe account details.</p>
+            <p class="account-status" id="account-status" role="status" aria-live="polite">Checking your sign-in...</p>
+            <dl class="account-details" id="account-details" hidden>
+                <div><dt>Email</dt><dd id="account-email">—</dd></div>
+                <div><dt>User ID</dt><dd id="account-uid">—</dd></div>
+                <div><dt>Last login</dt><dd id="account-last-login">Loading...</dd></div>
+            </dl>
+            <button class="account-retry" id="account-retry" type="button" hidden>Try again</button>
+            <button class="account-signout" id="account-signout" type="button" hidden>Log out <span aria-hidden="true">↗</span></button>
+        </section>
+    </main>
+    <script type="module" src="ambient-background.js"></script>
+    <script type="module" src="account-page.js"></script>
+    <script type="module" src="auth-nav.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09050f">
     <title>Login / Sign Up — EMOTION.exe</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,10 +18,12 @@
     <div class="orb orb-one" aria-hidden="true"></div>
     <div class="orb orb-two" aria-hidden="true"></div>
     <header class="site-header">
-        <a class="brand" href="index.html" aria-label="EMOTION.exe home"><span class="brand-mark">E</span><span>EMOTION<span class="brand-dot">.exe</span></span></a>
+        <a class="brand" href="index.html" aria-label="EMOTION.exe home"><img class="brand-logo" src="logo.svg" alt=""><span>EMOTION<span class="brand-dot">.exe</span></span></a>
         <nav aria-label="Main navigation">
-            <a class="nav-link" href="index.html">Experience</a>
-            <a class="nav-link" id="auth-nav-link" href="login.html">Login</a>
+            <a class="nav-link" href="index.html">Emotion</a>
+            <a class="nav-link" href="dream.html">Dream</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="account.html">Account</a>
             <button class="nav-link auth-logout" id="logout-button" type="button" hidden>Log out</button>
         </nav>
     </header>
@@ -46,11 +49,13 @@
             </form>
             <div class="account-state" id="account-state" hidden>
                 <p>You’re signed in as <strong id="account-email"></strong></p>
+                <p class="auth-error" id="account-error" role="alert" aria-live="polite" hidden></p>
                 <button class="auth-submit" id="account-logout" type="button">Log out <span aria-hidden="true">↗</span></button>
             </div>
             <p class="auth-footnote">Your account works across EMOTION.exe experiences.</p>
         </section>
     </main>
+    <script type="module" src="ambient-background.js"></script>
     <script type="module" src="auth-page.js"></script>
     <script type="module" src="auth-nav.js"></script>
 </body>

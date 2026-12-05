@@ -6,3 +6,12 @@ node_modules/
 config.local.js
 secrets.js
 firebase-adminsdk*.json
+.dev.vars
+.dev.vars.*
+.wrangler/
+.firebase/
+.aws/
+service-account*.json
+serviceAccountKey*.json
+*.pem
+*.key

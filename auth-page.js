@@ -4,7 +4,7 @@ import {
     signInWithEmailAndPassword,
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { auth, authReady } from "./firebase-auth.js";
+import { auth, authReady, saveUserLogin } from "./firebase-auth.js";
 
 const form = document.getElementById("auth-form");
 const loginTab = document.getElementById("login-tab");
@@ -17,6 +17,7 @@ const password = document.getElementById("password");
 const passwordToggle = document.getElementById("password-toggle");
 const accountState = document.getElementById("account-state");
 const accountEmail = document.getElementById("account-email");
+const accountError = document.getElementById("account-error");
 let mode = "login";
 
 function setMode(nextMode) {
@@ -61,17 +62,32 @@ passwordToggle.addEventListener("click", () => {
 form.addEventListener("submit", async event => {
     event.preventDefault();
     errorBox.textContent = "";
+    accountError.hidden = true;
+    accountError.textContent = "";
     submit.disabled = true;
     submit.setAttribute("aria-busy", "true");
+    let authenticationSucceeded = false;
     try {
         await authReady;
         const email = form.elements.email.value.trim();
         const value = password.value;
-        if (mode === "signup") await createUserWithEmailAndPassword(auth, email, value);
-        else await signInWithEmailAndPassword(auth, email, value);
+        const credential = mode === "signup"
+            ? await createUserWithEmailAndPassword(auth, email, value)
+            : await signInWithEmailAndPassword(auth, email, value);
+        authenticationSucceeded = true;
+        await saveUserLogin(credential.user);
+        if (new URLSearchParams(window.location.search).get("returnTo") === "account") {
+            window.location.replace("account.html");
+        }
     } catch (error) {
-        errorBox.textContent = friendlyError(error);
-        console.error("Firebase authentication failed:", error);
+        if (authenticationSucceeded) {
+            accountError.textContent = "You’re signed in, but we couldn’t save your account information. Check your connection or Firestore access and try logging in again.";
+            accountError.hidden = false;
+            console.error("Firestore user record write failed:", error);
+        } else {
+            errorBox.textContent = friendlyError(error);
+            console.error("Firebase authentication failed:", error);
+        }
     } finally {
         submit.disabled = false;
         submit.removeAttribute("aria-busy");

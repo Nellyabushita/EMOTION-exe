@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09050f">
+    <title>Dreamscape — EMOTION.exe</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dream.css">
+</head>
+<body class="dreamscape-page">
+    <div class="dream-grain" aria-hidden="true"></div>
+    <header class="site-header dream-header">
+        <a class="brand" href="index.html" aria-label="EMOTION.exe home"><img class="brand-logo" src="logo.svg" alt=""><span>EMOTION<span class="brand-dot">.exe</span></span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Emotion</a>
+            <a class="nav-link active" href="dream.html" aria-current="page">Dream</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="account.html">Account</a>
+            <button class="nav-link auth-logout" id="logout-button" type="button" hidden>Log out</button>
+        </nav>
+    </header>
+
+    <main class="dream-experience">
+        <section class="dream-workspace" aria-labelledby="dream-title">
+            <div class="dream-heading">
+                <p class="dream-eyebrow"><span></span> DREAM IMAGE ENGINE / AI + MOTION</p>
+                <h1 id="dream-title"><span>ENTER THE</span><span class="dream-title-accent">UNSEEN.</span></h1>
+                <p class="dream-subtitle">Give a dream a world of its own.</p>
+            </div>
+
+            <section class="dream-console" aria-label="Dream world controls">
+                <label for="dream-prompt">YOUR DREAM</label>
+                <textarea id="dream-prompt" name="dream" rows="5" maxlength="1000" required placeholder="A quiet ocean beneath two moons, with a staircase rising through the mist..."></textarea>
+                <div class="dream-console-footer">
+                    <span id="dream-count">0 / 1000</span>
+                    <span class="dream-input-hint">Be as vivid as you like</span>
+                </div>
+                <button class="dream-generate" id="dream-generate" type="button"><span>Build dream world</span><b aria-hidden="true">↗</b></button>
+                <p class="dream-error" id="dream-error" role="alert" aria-live="polite"></p>
+            </section>
+        </section>
+
+        <section class="dream-preview" id="dream-preview" aria-label="Your animated dream image">
+            <div class="dream-preview-stage">
+                <img class="dream-artwork" id="dream-artwork-a" alt="" aria-hidden="true">
+                <img class="dream-artwork" id="dream-artwork-b" alt="" aria-hidden="true">
+                <canvas id="dream-canvas" aria-hidden="true"></canvas>
+                <div class="dream-placeholder" id="dream-placeholder">
+                    <span class="dream-placeholder-icon" aria-hidden="true">✳</span>
+                    <span>Your dream will appear here</span>
+                </div>
+                <div class="dream-loading" id="dream-loading" role="status" aria-live="polite" hidden>
+                    <span class="dream-loader-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>Gathering the dream...</span>
+                </div>
+                <div class="dream-vignette" aria-hidden="true"></div>
+                <div class="dream-grid-glow" aria-hidden="true"></div>
+                <div class="dream-instructions"><span class="instruction-icon" aria-hidden="true">◎</span> MOVE POINTER TO EXPLORE <i></i> DREAM IN MOTION</div>
+                <div class="dream-corner-mark" aria-hidden="true"><span>DS_001</span><span>AI DREAM / ATMOSPHERIC VIEW</span></div>
+            </div>
+            <div class="dream-preview-footer">
+                <div class="dream-world-status" aria-live="polite">
+                    <span class="world-status-dot"></span>
+                    <span id="dream-status">A world is waiting for your dream.</span>
+                </div>
+                <div class="dream-actions" aria-label="Dream world actions">
+                    <button class="dream-utility" id="fullscreen-dream" type="button" aria-label="Enter fullscreen"><span aria-hidden="true">⛶</span><span class="dream-action-label">Fullscreen</span></button>
+                    <button class="dream-utility" id="download-dream" type="button" disabled><span aria-hidden="true">↓</span> Download screenshot</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="dream-world.js"></script>
+    <script type="module" src="auth-nav.js"></script>
+</body>
+</html>

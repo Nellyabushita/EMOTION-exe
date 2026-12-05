@@ -6,6 +6,12 @@ import {
     setPersistence,
     browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+    doc,
+    getFirestore,
+    serverTimestamp,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyAq9FQgq59RITt65fmznUjaeE3PrZsavvk",
@@ -18,4 +24,15 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const db = getFirestore(app);
 export const authReady = setPersistence(auth, browserLocalPersistence);
+
+export async function saveUserLogin(user) {
+    if (!user?.uid) throw new Error("A signed-in user is required to save account information.");
+
+    await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        email: user.email,
+        lastLogin: serverTimestamp()
+    }, { merge: true });
+}

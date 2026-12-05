@@ -1,0 +1,143 @@
+.dreamscape-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 78% 48%, rgba(87, 66, 154, .2), transparent 38%),
+        radial-gradient(ellipse at 20% 88%, rgba(61, 121, 144, .09), transparent 33%),
+        linear-gradient(145deg, #09060f 0%, #050408 62%, #0b0812 100%);
+}
+
+.dreamscape-page .site-header { z-index: 20; }
+.dream-grain { position: fixed; z-index: 15; inset: 0; pointer-events: none; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); }
+
+.dream-experience {
+    position: relative;
+    isolation: isolate;
+    width: min(1680px, 100%);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 126px clamp(28px, 5vw, 78px) 36px;
+    display: grid;
+    grid-template-columns: minmax(310px, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 78px);
+}
+
+.dream-workspace { width: 100%; max-width: 520px; justify-self: end; }
+.dream-heading { position: relative; max-width: 100%; margin: 0 0 clamp(30px, 5vh, 52px); }
+.dream-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: #c7bed9; font: 13px "DM Mono", monospace; letter-spacing: .16em; }
+.dream-eyebrow span { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #a8f3dc; box-shadow: 0 0 16px #7ee8d1; animation: dream-pulse 2.8s ease-in-out infinite; }
+.dream-heading h1 { margin: 0; color: #f2edff; font: 500 clamp(54px, 6vw, 90px)/.88 "Space Grotesk", sans-serif; letter-spacing: -.085em; }
+.dream-heading h1 span { display: block; }
+.dream-heading .dream-title-accent { margin-top: 10px; color: transparent; background: linear-gradient(100deg, #f6efff 0%, #d3baff 37%, #95d8e8 72%, #c0a5ff 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 26px rgba(173,145,255,.22)); }
+.dream-subtitle { margin: 20px 0 0; color: #d2cce0; font: 20px/1.5 "Space Grotesk", sans-serif; letter-spacing: .02em; }
+
+.dream-console { width: 100%; padding: 20px 22px 18px; border: 1px solid rgba(221,199,255,.2); border-radius: 3px; background: linear-gradient(145deg, rgba(20,17,36,.82), rgba(8,7,17,.78)); backdrop-filter: blur(22px); box-shadow: 0 24px 90px rgba(0,0,0,.32), inset 0 0 40px rgba(163,129,255,.035); }
+.dream-console:focus-within { border-color: rgba(190,167,255,.46); box-shadow: 0 24px 90px rgba(0,0,0,.38), 0 0 36px rgba(148,118,255,.11); }
+.dream-console label { display: block; margin-bottom: 11px; color: #d2c6e3; font: 13px "DM Mono", monospace; letter-spacing: .14em; }
+#dream-prompt { display: block; width: 100%; min-height: 130px; max-height: 240px; resize: vertical; border: 0; outline: 0; padding: 0; color: #f5f0ff; background: transparent; font: 17px/1.65 "DM Mono", monospace; }
+#dream-prompt::placeholder { color: #aaa2b8; }
+.dream-console-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(221,199,255,.12); }
+#dream-count { color: #cfc4da; font: 12px "DM Mono", monospace; letter-spacing: .04em; }
+.dream-input-hint { color: #b9aec7; font: 12px "DM Mono", monospace; }
+.dream-generate { width: 100%; min-height: 48px; margin-top: 18px; display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 2px; padding: 0 12px 0 16px; color: #17101b; background: linear-gradient(115deg,#efe5ff,#cbb4ff 58%,#b3c8ff); font: 500 14px "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease; }
+.dream-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(179,145,255,.26); }
+.dream-generate:disabled { opacity: .62; cursor: wait; transform: none; }
+.dream-generate b { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(50,36,72,.12); font-size: 17px; font-weight: 400; }
+.dream-error { min-height: 0; margin: 0; color: #ff9db7; font: 13px/1.5 "DM Mono", monospace; }
+.dream-error:not(:empty) { min-height: 20px; padding-top: 9px; }
+
+.dream-preview { width: 100%; height: min(72vh, 780px); min-height: 540px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(221,199,255,.23); border-radius: 5px; background: linear-gradient(150deg, #11101d, #080810); box-shadow: 0 34px 100px rgba(0,0,0,.48), 0 0 70px rgba(138,105,224,.09), inset 0 0 34px rgba(172,147,255,.035); }
+.dream-preview-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 52% 60%, #1b1731 0, #090914 50%, #05050a 100%); }
+#dream-canvas { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; display: block; outline: none; pointer-events: none; }
+.dream-artwork { position: absolute; z-index: 0; inset: -3%; width: 106%; height: 106%; display: block; object-fit: cover; opacity: 0; transform: translate3d(0,0,0) scale(1.055); filter: saturate(1.08) contrast(1.035); transition: opacity 1s cubic-bezier(.2,.65,.25,1), filter 1.2s ease; will-change: transform, opacity; }
+.dream-artwork.is-visible { opacity: 1; }
+.dream-preview-stage.is-generating .dream-artwork.is-visible { filter: saturate(.82) brightness(.68); }
+.dream-preview-stage.is-revealing .dream-artwork.is-visible { animation: dream-reveal 1.05s cubic-bezier(.16,.74,.24,1) both; }
+.dream-placeholder { position: absolute; z-index: 1; inset: 0; display: grid; align-content: center; justify-items: center; gap: 16px; color: #d8cde8; font: 13px "DM Mono", monospace; letter-spacing: .1em; text-align: center; text-shadow: 0 2px 18px #080711; }
+.dream-placeholder[hidden], .dream-loading[hidden] { display: none !important; }
+.dream-placeholder-icon { color: #d9c1ff; font: 46px/1 "Space Grotesk", sans-serif; text-shadow: 0 0 32px rgba(203,174,255,.75); animation: dream-pulse 3s ease-in-out infinite; }
+.dream-loading { position: absolute; z-index: 5; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #f2eaff; background: radial-gradient(ellipse at center, rgba(14,10,24,.26), rgba(5,4,10,.12) 52%, transparent 80%); font: 12px "DM Mono", monospace; letter-spacing: .13em; text-shadow: 0 2px 14px #080711; }
+.dream-loader-orbit { position: relative; width: 46px; height: 46px; border: 1px solid rgba(222,202,255,.25); border-radius: 50%; animation: dream-orbit 4s linear infinite; }
+.dream-loader-orbit::before, .dream-loader-orbit::after { position: absolute; inset: 7px; border: 1px solid rgba(185,221,255,.4); border-radius: 50%; content: ""; transform: rotateX(62deg) rotateY(34deg); }
+.dream-loader-orbit::after { inset: -5px; border-color: rgba(210,174,255,.28); transform: rotateX(72deg) rotateY(-36deg); }
+.dream-loader-orbit i { position: absolute; top: 1px; left: 20px; width: 5px; height: 5px; border-radius: 50%; background: #e8d6ff; box-shadow: 0 0 12px #c8a8ff; }
+.dream-loader-orbit i:nth-child(2) { top: 32px; left: 4px; background: #a9e5ee; box-shadow: 0 0 12px #82dbe7; }
+.dream-loader-orbit i:nth-child(3) { top: 26px; left: 36px; background: #ffc4d8; box-shadow: 0 0 12px #ff9ac9; }
+.dream-vignette { position: absolute; z-index: 3; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 35%, rgba(4,4,9,.12) 65%, rgba(3,3,8,.72) 100%); }
+.dream-grid-glow { position: absolute; z-index: 3; inset: auto 0 0; height: 32%; pointer-events: none; opacity: .16; background: linear-gradient(transparent, rgba(98,79,168,.08)), repeating-linear-gradient(0deg, transparent 0 33px, rgba(185,161,255,.08) 34px, transparent 35px); mask-image: linear-gradient(transparent, black); }
+.dream-instructions { position: absolute; z-index: 4; left: 18px; bottom: 16px; display: flex; align-items: center; gap: 9px; color: #e0d8ec; font: 11px "DM Mono", monospace; letter-spacing: .07em; text-shadow: 0 2px 16px #05050b; }
+.dream-instructions i { width: 3px; height: 3px; border-radius: 50%; background: #d9bfff; box-shadow: 0 0 8px #c5a4ff; }
+.instruction-icon { color: #d7baff; font-size: 18px; }
+.dream-corner-mark { position: absolute; z-index: 2; top: 18px; right: 18px; display: flex; flex-direction: column; gap: 5px; color: rgba(224,215,239,.72); font: 10px "DM Mono", monospace; letter-spacing: .1em; text-align: right; text-shadow: 0 2px 14px #05050b; }
+.dream-corner-mark span:first-child { color: #e8dbff; }
+.dream-preview-footer { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; border-top: 1px solid rgba(221,199,255,.15); background: rgba(8,7,16,.92); }
+.dream-world-status { min-width: 0; display: flex; align-items: flex-start; gap: 10px; max-width: 330px; color: #ded5ea; font: 12px/1.55 "DM Mono", monospace; }
+.world-status-dot { flex: 0 0 7px; width: 7px; height: 7px; margin-top: 4px; border-radius: 50%; background: #b695ff; box-shadow: 0 0 12px #b695ff; }
+.dream-world-status.error .world-status-dot { background: #ff789e; box-shadow: 0 0 12px #ff789e; }
+.dream-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.dream-utility { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(220,207,255,.2); border-radius: 2px; padding: 0 11px; color: #e7def2; background: rgba(18,16,31,.78); font: 12px "DM Mono", monospace; white-space: nowrap; cursor: pointer; transition: border-color .2s ease, background .2s ease, opacity .2s ease; }
+.dream-utility:hover:not(:disabled) { border-color: rgba(209,183,255,.62); background: rgba(38,29,62,.9); }
+.dream-utility > span[aria-hidden="true"] { color: #d6b8ff; font-size: 16px; }
+.dream-utility:disabled { opacity: .42; cursor: not-allowed; }
+.dream-utility:focus-visible, .dream-generate:focus-visible { outline: 2px solid #d8c5ff; outline-offset: 3px; }
+
+.dream-preview:fullscreen { width: 100vw; height: 100vh; min-height: 0; max-height: none; padding: 16px; border: 0; border-radius: 0; background: #07060d; }
+.dream-preview:fullscreen .dream-preview-stage { flex: 1 1 auto; }
+.dream-preview:fullscreen .dream-preview-footer { flex: 0 0 auto; }
+.dream-preview:-webkit-full-screen { width: 100vw; height: 100vh; min-height: 0; border: 0; border-radius: 0; background: #07060d; }
+
+@keyframes dream-pulse { 50% { opacity: .42; transform: scale(.76); } }
+@keyframes dream-orbit { to { transform: rotate(360deg); } }
+@keyframes dream-reveal { 0% { opacity: 0; filter: blur(12px) saturate(.7) brightness(1.3); } 100% { opacity: 1; filter: saturate(1.08) contrast(1.035); } }
+
+@media (max-width: 1100px) {
+    .dream-experience { grid-template-columns: minmax(285px, .76fr) minmax(0, 1.24fr); gap: 30px; padding-right: 28px; padding-left: 28px; }
+    .dream-heading h1 { font-size: clamp(48px, 6vw, 72px); }
+    .dream-preview { height: min(70vh, 700px); min-height: 490px; }
+    .dream-preview-footer { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .dream-world-status { max-width: none; }
+    .dream-actions { justify-content: flex-start; }
+}
+
+@media (max-width: 760px) {
+    .dreamscape-page { overflow-y: auto; }
+    .dream-experience { min-height: 100vh; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 28px; padding: 128px 24px 32px; }
+    .dream-workspace { max-width: 640px; justify-self: center; }
+    .dream-heading { margin-bottom: 26px; }
+    .dream-heading h1 { font-size: clamp(54px, 10vw, 78px); }
+    .dream-preview { width: 100%; height: clamp(480px, 72vh, 720px); min-height: 480px; }
+    .dream-preview-footer { flex-direction: row; align-items: center; }
+    .dream-world-status { max-width: 42%; }
+    .dream-actions { justify-content: flex-end; }
+}
+
+@media (max-width: 560px) {
+    .dream-experience { gap: 22px; padding: 122px 16px 24px; }
+    .dream-eyebrow { margin-bottom: 16px; font-size: 11px; }
+    .dream-heading h1 { font-size: clamp(48px, 13vw, 68px); }
+    .dream-subtitle { margin-top: 14px; font-size: 17px; }
+    .dream-console { padding: 16px 16px 14px; }
+    #dream-prompt { min-height: 112px; font-size: 15px; }
+    .dream-console label { font-size: 12px; }
+    .dream-input-hint { font-size: 11px; }
+    .dream-preview { height: 68vh; min-height: 430px; max-height: 620px; }
+    .dream-preview-footer { align-items: stretch; flex-direction: column; gap: 12px; padding: 13px; }
+    .dream-world-status { max-width: none; }
+    .dream-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .dream-utility { justify-content: center; min-height: 38px; padding: 0 7px; font-size: 10px; }
+    .dream-instructions { left: 11px; bottom: 11px; gap: 6px; font-size: 9px; }
+    .dream-corner-mark { top: 12px; right: 12px; font-size: 9px; }
+}
+
+@media (max-width: 370px) {
+    .dream-experience { padding-right: 12px; padding-left: 12px; }
+    .dream-preview { min-height: 390px; }
+    .dream-instructions { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dream-eyebrow span, .dream-placeholder-icon, .dream-loader-orbit { animation: none; }
+    .dream-artwork { transition-duration: .01ms; }
+}
